@@ -15,7 +15,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: Firmware laden und pruefen
+      - name: Download and verify firmware
         run: |
           base=https://github.com/smellyspice/MeshCore/releases/download/trifecta-beta16
           while read -r sum file; do

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeshCore ESP-NOW für XIAO ESP32S3</title>
+<title>MeshCore ESP-NOW for XIAO ESP32S3</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <style>
 :root{color-scheme:light dark}
@@ -15,38 +15,38 @@ pre{white-space:pre-wrap;word-break:break-all}
 </style>
 </head>
 <body>
-<h1>MeshCore über ESP-NOW</h1>
-<p>Für Chrome oder Edge am Rechner. Inoffizielle Beta aus dem
-<a href="https://github.com/smellyspice/MeshCore">Trifecta-Fork</a>, nicht vom MeshCore-Team geprüft.
-<a href="LICENSE-MeshCore.txt">Lizenz</a></p>
+<h1>MeshCore over ESP-NOW</h1>
+<p>For Chrome or Edge on a computer. Unofficial beta from the
+<a href="https://github.com/smellyspice/MeshCore">Trifecta fork</a>, not reviewed by the MeshCore team.
+<a href="LICENSE-MeshCore.txt">License</a></p>
 
 <section>
-<h2>1. Companion (XIAO ESP32S3 ohne LoRa)</h2>
-<p>Image für den ESP32-S3-Zero, auf dem XIAO erprobt. „Erase device“ wählen: löscht alles.</p>
-<esp-web-install-button manifest="companion.json"><button slot="activate">Companion flashen</button></esp-web-install-button>
+<h2>1. Companion (XIAO ESP32S3 without LoRa)</h2>
+<p>Image built for the ESP32-S3-Zero, tried on the XIAO. Choosing “Erase device” wipes everything.</p>
+<esp-web-install-button manifest="companion.json"><button slot="activate">Flash companion</button></esp-web-install-button>
 </section>
 
 <section>
-<h2>2. Brücke (XIAO ESP32S3 mit Wio-SX1262)</h2>
-<p><strong>Zuerst die LoRa-Antenne anstecken.</strong> Funkbetrieb nach den Regeln deines Landes.</p>
-<esp-web-install-button manifest="bridge.json"><button slot="activate">Brücke flashen</button></esp-web-install-button>
+<h2>2. Bridge (XIAO ESP32S3 with Wio-SX1262)</h2>
+<p><strong>Attach the LoRa antenna first.</strong> Follow your country’s radio rules.</p>
+<esp-web-install-button manifest="bridge.json"><button slot="activate">Flash bridge</button></esp-web-install-button>
 </section>
 
 <section>
-<h2>3. Einrichten</h2>
-<p>Nach dem Flashen einmal ab- und anstecken, 10 Sekunden warten. Beide Geräte brauchen
-denselben Kanal und Schlüssel.</p>
-<label>ESP-NOW-Kanal <input id="ch" type="number" min="1" max="14" value="1"></label>
-<label>Schlüssel (1–15 Zeichen: Buchstaben, Ziffern) <input id="key" maxlength="15" autocomplete="off"></label>
-<label>Neues Admin-Passwort (nur Brücke) <input id="pw" type="password" maxlength="15" autocomplete="new-password"></label>
-<button id="c">Companion einrichten</button>
-<button id="b">Brücke einrichten</button>
+<h2>3. Set up</h2>
+<p>After flashing, unplug and replug, then wait 10 seconds. Both devices need
+the same channel and key.</p>
+<label>ESP-NOW channel <input id="ch" type="number" min="1" max="14" value="1"></label>
+<label>Key (1–15 characters: letters, digits) <input id="key" maxlength="15" autocomplete="off"></label>
+<label>New admin password (bridge only) <input id="pw" type="password" maxlength="15" autocomplete="new-password"></label>
+<button id="c">Set up companion</button>
+<button id="b">Set up bridge</button>
 <pre id="log"></pre>
 </section>
 
-<p>Danach: MeshCore-App, Bluetooth, PIN <code>123456</code>, Funkeinstellung EU/UK (Narrow).</p>
-<p>Lässt sich ein fabrikneues Board nicht flashen: unter Linux klappt die automatische
-Umschaltung eher (<code>esptool --chip esp32s3 --port /dev/ttyACM0 erase-flash</code>).</p>
+<p>Then: MeshCore app, Bluetooth, PIN <code>123456</code>, radio preset EU/UK (Narrow).</p>
+<p>If a factory-new board will not flash: Linux is more likely to switch it into
+flash mode automatically (<code>esptool --chip esp32s3 --port /dev/ttyACM0 erase-flash</code>).</p>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -56,8 +56,8 @@ const log = t => $("log").textContent += t + "\n";
 async function session(fn) {
   $("log").textContent = "";
   const ch = Number($("ch").value), key = $("key").value;
-  if (!(ch >= 1 && ch <= 14) || !/^[A-Za-z0-9]{1,15}$/.test(key)) return log("Kanal oder Schlüssel ungültig.");
-  if (!navigator.serial) return log("Dieser Browser kann kein Web Serial.");
+  if (!(ch >= 1 && ch <= 14) || !/^[A-Za-z0-9]{1,15}$/.test(key)) return log("Invalid channel or key.");
+  if (!navigator.serial) return log("This browser does not support Web Serial.");
   let port, reader, pump, rx = [];
   try {
     port = await navigator.serial.requestPort();
@@ -72,7 +72,7 @@ async function session(fn) {
     await fn(send, ch, key);
     writer.releaseLock();
   } catch (e) {
-    log("Fehler: " + e.message);
+    log("Error: " + e.message);
   } finally {
     try { await reader?.cancel(); await pump; reader?.releaseLock(); await port?.close(); } catch {}
   }
@@ -83,16 +83,16 @@ $("c").onclick = () => session(async (send, ch, key) => {
   p[0] = 66; p[1] = ch; p.set(new TextEncoder().encode(key), 2);
   const r = await send([0x3c, p.length, 0, ...p]);
   const ok = r.join(",").includes("62,1,0,0");
-  log(ok ? "Gespeichert." : "Keine Bestätigung. Ist es der Companion?");
+  log(ok ? "Saved." : "No confirmation. Is this the companion?");
 });
 
 $("b").onclick = () => session(async (send, ch, key) => {
   const pw = $("pw").value;
-  if (!/^[A-Za-z0-9]{8,15}$/.test(pw)) return log("Admin-Passwort: 8–15 Buchstaben oder Ziffern.");
+  if (!/^[A-Za-z0-9]{8,15}$/.test(pw)) return log("Admin password: 8–15 letters or digits.");
   const run = async (cmd, shown = cmd) => {
     const r = await send(new TextEncoder().encode(cmd + "\r"));
     const text = new TextDecoder().decode(new Uint8Array(r)).replaceAll(pw, "***");
-    log("> " + shown + "\n" + (text || "(keine Antwort)"));
+    log("> " + shown + "\n" + (text || "(no reply)"));
   };
   await run("", "");
   await run("set bridge.channel " + ch);
