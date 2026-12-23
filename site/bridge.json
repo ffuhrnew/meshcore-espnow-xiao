@@ -1,0 +1,1 @@
+{"name":"MeshCore ESP-NOW/LoRa Bruecke","version":"trifecta-beta16","new_install_prompt_erase":true,"new_install_improv_wait_time":0,"builds":[{"chipFamily":"ESP32-S3","parts":[{"path":"Xiao_S3_WIO_repeater_bridge_espnow_ip-trifecta-beta16-92f3dd5b-merged.bin","offset":0}]}]}

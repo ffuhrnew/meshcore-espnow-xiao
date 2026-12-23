@@ -1,0 +1,1 @@
+{"name":"MeshCore ESP-NOW Companion","version":"trifecta-beta16","new_install_prompt_erase":true,"new_install_improv_wait_time":0,"builds":[{"chipFamily":"ESP32-S3","parts":[{"path":"ESP32_S3_Zero_comp_radio_bridge_espnow_dual-trifecta-beta16-92f3dd5b-merged.bin","offset":0}]}]}
